@@ -69,7 +69,7 @@ button.secondary{background:transparent;color:var(--orange);margin-top:16px}
 <section id="login" class="card" style="margin-top:25px"><div class="hero"><div class="coffee"><img src="logo.jpg" alt="Logo West Burgers"></div><h1>WEST<br>BURGERS</h1><p class="muted">Cada visita suma. Acumulá sellos y desbloqueá beneficios.</p></div>
 <label>Nombre</label><input id="name" placeholder="Ej. Juan Pérez"><label>WhatsApp</label><input id="phone" placeholder="Ej. 3511234567" inputmode="tel"><button onclick="register()">VER MI TARJETA</button><div id="msg" class="notice hidden"></div></section>
 <section id="loyalty" class="card hidden" style="margin-top:25px"><p class="muted">WEST BURGERS CLUB</p><h2 id="customerName"></h2><p class="muted">TU TARJETA DIGITAL</p><div id="stamps" class="stamps"></div><div class="progress"><div id="bar"></div></div><p id="status" style="text-align:center;font-weight:700"></p><div id="reward" class="notice"></div><button class="secondary" onclick="logout()">Volver al inicio</button></section>
-<div class="footer">| BURGERS | FRIES | GOOD TIMES · WEST BURGERS</div></div>
+<div class="footer">| AMOR AL PRIMER MORDISCO · WEST BURGERS</div></div>
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbzZaPDxVZKHYXDveY7_5kpOLD8s2oRTV_aG12jvuqP5Fk6XVgzXwUKq8rB26ENxEf91OA/exec",GOAL=5;
 function msg(t,c=""){let e=document.getElementById("msg");e.className="notice "+c;e.textContent=t}
@@ -94,7 +94,7 @@ function render(c){
   const stamps=document.getElementById("stamps");stamps.innerHTML="";
   for(let i=1;i<=GOAL;i++){
     const d=document.createElement("div");d.className="stamp "+(i<=c.stamps?"on":"");
-    const cup=document.createElement("img");cup.src="logob.png";cup.alt="Sello West Burgers";d.appendChild(cup);d.style.animationDelay=(i*.07)+"s";stamps.appendChild(d);
+    const cup=document.createElement("img");cup.src="sello.jpg";cup.alt="Sello West Burgers";d.appendChild(cup);d.style.animationDelay=(i*.07)+"s";stamps.appendChild(d);
   }
   const count=Math.min(Number(c.stamps)||0,GOAL);
   document.getElementById("bar").style.width=(count/GOAL*100)+"%";
@@ -113,7 +113,7 @@ function render(c){
     if(count===0){headline="¡ARRANCA TU CAMINO WEST!";detail="Sumá tu primer sello y empezá a acercarte a tu recompensa.";motivation="¡Cada visita cuenta!";}
     else if(left===1){headline="¡Estás a un solo sello!";detail="Con tu próxima visita completás la tarjeta y la próxima burger va por nuestra cuenta.";motivation="¡LA PRÓXIMA BURGER VA POR WEST!";}
     else if(left===2){headline="¡Ya estás muy cerca!";detail="Te faltan solo 2 sellos para disfrutar tu burger gratis.";motivation="¡Seguí así, vas genial! ";}
-    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio ";}
+    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio 🍔 ";}
     reward.innerHTML='<div class="big-number">'+left+'</div><div class="headline">'+headline+'</div><div class="support">'+detail+'</div><div class="mini-track">'+dots+'</div><div class="motivation">'+motivation+'</div>';
   }
 }
