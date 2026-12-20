@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEST BURGERS · Club de Beneficios</title>
+<title>WEST BURGERS · Club Fidelizar </title>
 <style>
 
 *{box-sizing:border-box}
@@ -102,7 +102,7 @@ function render(c){
   if(count>=GOAL){
     status.textContent="🎉 ¡Llegaste a la meta!";
     reward.className="reward-unlocked";
-    reward.innerHTML='<span class="reward-icon">🎉☕</span><strong>¡UN BURGER POR LA CASA!</strong><span>Completaste los 5 sellos. Mostrá esta tarjeta en WEST BURGERS y disfrutá tu premio.</span>';
+    reward.innerHTML='<span class="reward-icon">🎉🍔</span><strong>¡UNA BURGER POR LA CASA!</strong><span>Completaste los 5 sellos. Mostrá esta tarjeta en WEST BURGERS y disfrutá tu premio 🍔.</span>';
     celebrate();
   }else{
     const left=GOAL-count;
@@ -111,9 +111,9 @@ function render(c){
     const dots=Array.from({length:GOAL},(_,i)=>'<span class="mini-dot '+(i<count?'done':'')+'">'+(i<count?'✓':(i+1))+'</span>').join('');
     let headline,detail,motivation;
     if(count===0){headline="¡ARRANCA TU CAMINO WEST!";detail="Sumá tu primer sello y empezá a acercarte a tu recompensa.";motivation="¡Cada visita cuenta!";}
-    else if(left===1){headline="¡Estás a un solo sello!";detail="Con tu próxima visita completás la tarjeta y tu próximo burger va por nuestra cuenta.";motivation="¡EL PRÓXIMO BURGER VA POR WEST!";}
-    else if(left===2){headline="¡Ya estás muy cerca!";detail="Te faltan solo 2 sellos para disfrutar tu burger gratis.";motivation="¡Seguí así, vas genial! ✨";}
-    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio";}
+    else if(left===1){headline="¡Estás a un solo sello!";detail="Con tu próxima visita completás la tarjeta y la próxima burger va por nuestra cuenta.";motivation="¡LA PRÓXIMA BURGER VA POR WEST!";}
+    else if(left===2){headline="¡Ya estás muy cerca!";detail="Te faltan solo 2 sellos para disfrutar tu burger gratis.";motivation="¡Seguí así, vas genial! ";}
+    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio ";}
     reward.innerHTML='<div class="big-number">'+left+'</div><div class="headline">'+headline+'</div><div class="support">'+detail+'</div><div class="mini-track">'+dots+'</div><div class="motivation">'+motivation+'</div>';
   }
 }
