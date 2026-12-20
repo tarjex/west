@@ -4,7 +4,7 @@
 <style>
 
 *{box-sizing:border-box}
-:root{--paper:#090909;--paper2:#151515;--orange:#e58b72;--orange-dark:#c96f58;--ink:#f2e6df;--line:#70483f}
+:root{--paper:#090909;--paper2:#151515;--orange:#ff6a00;--orange-dark:#e85d00;--ink:#fff1e7;--line:#8a3f12}
 html{min-height:100%;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--orange);font-family:Arial,Helvetica,sans-serif}
 .wrap{position:relative;max-width:480px;margin:0 auto;padding:22px 20px 28px;overflow:hidden}
@@ -34,11 +34,11 @@ button.secondary{background:transparent;color:var(--orange);margin-top:16px}
 #loyalty>p:first-child{font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--orange);margin:0 0 8px}
 #customerName{font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1;margin:0 0 7px;text-transform:uppercase;color:var(--orange);overflow-wrap:anywhere}
 #loyalty>p:nth-of-type(2){font-size:12px;margin:0;color:var(--ink)}
-.stamps{display:flex;gap:8px;justify-content:center;margin:25px 0 20px}
-.stamp{width:48px;height:48px;flex:0 1 48px;border:1.5px solid var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--orange);overflow:hidden;transition:transform .3s ease,background .3s ease}
-.stamp img{width:39px;height:39px;object-fit:contain;opacity:.38;transition:opacity .25s ease,transform .25s ease}
-.stamp.on img{opacity:1;transform:scale(1.04)}
-.stamp.on{background:var(--orange);color:var(--paper2);animation:stampPop .5s cubic-bezier(.2,1.5,.5,1) both}
+.stamps{display:flex;flex-wrap:nowrap;gap:clamp(7px,2.5vw,12px);justify-content:center;align-items:center;margin:28px 0 23px;padding:5px 2px;}
+.stamp{width:clamp(48px,13vw,62px);height:clamp(48px,13vw,62px);flex:0 1 62px;min-width:0;border:2px solid var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#24201d;color:var(--orange);overflow:hidden;box-shadow:0 0 0 3px #ff6a001c;transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
+.stamp img{display:block;width:88%;height:88%;object-fit:contain;opacity:.72;transform:scale(1.12);transition:opacity .25s ease,transform .25s ease;}
+.stamp.on img{opacity:1;transform:scale(1.2)}
+.stamp.on{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 4px #ff6a0030,0 5px 14px #ff6a0040;animation:stampPop .5s cubic-bezier(.2,1.5,.5,1) both}
 .progress{height:9px;background:#382622;border:1px solid var(--orange);border-radius:0;overflow:hidden}
 .progress div{height:100%;width:0;background:var(--orange);border-radius:0;transition:width 1s cubic-bezier(.2,.8,.2,1);position:relative}
 .progress div:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff88 48%,transparent 72%);animation:shine 1.8s linear infinite}
@@ -69,7 +69,7 @@ button.secondary{background:transparent;color:var(--orange);margin-top:16px}
 <section id="login" class="card" style="margin-top:25px"><div class="hero"><div class="coffee"><img src="logo.jpg" alt="Logo West Burgers"></div><h1>WEST<br>BURGERS</h1><p class="muted">Cada visita suma. Acumulá sellos y desbloqueá beneficios.</p></div>
 <label>Nombre</label><input id="name" placeholder="Ej. Juan Pérez"><label>WhatsApp</label><input id="phone" placeholder="Ej. 3511234567" inputmode="tel"><button onclick="register()">VER MI TARJETA</button><div id="msg" class="notice hidden"></div></section>
 <section id="loyalty" class="card hidden" style="margin-top:25px"><p class="muted">WEST BURGERS CLUB</p><h2 id="customerName"></h2><p class="muted">TU TARJETA DIGITAL</p><div id="stamps" class="stamps"></div><div class="progress"><div id="bar"></div></div><p id="status" style="text-align:center;font-weight:700"></p><div id="reward" class="notice"></div><button class="secondary" onclick="logout()">Volver al inicio</button></section>
-<div class="footer">| AMOR AL PRIMER MORDISCO · WEST BURGERS</div></div>
+<div class="footer">| AMOR A PRIMERA MORDIDA  · WEST BURGERS</div></div>
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbzZaPDxVZKHYXDveY7_5kpOLD8s2oRTV_aG12jvuqP5Fk6XVgzXwUKq8rB26ENxEf91OA/exec",GOAL=5;
 function msg(t,c=""){let e=document.getElementById("msg");e.className="notice "+c;e.textContent=t}
@@ -77,7 +77,7 @@ async function api(action,data={}){let r=await fetch(API_URL,{method:"POST",body
 async function register(){let n=document.getElementById("name").value.trim(),p=document.getElementById("phone").value.trim();if(!n||!p)return msg("Completá los datos.","error");msg("Cargando...");try{let r=await api("getCustomer",{name:n,phone:p});if(!r.ok)return msg(r.error,"error");render(r.customer)}catch(e){msg("No se pudo conectar. Revisá la URL del Apps Script.","error")}}
 function celebrate(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const colors=["#e58b72","#f2c1ae","#c96f58","#f2e6df","#70483f"];
+  const colors=["#ff6a00","#ff9a45","#e85d00","#fff1e7","#8a3f12"];
   for(let i=0;i<75;i++){
     const piece=document.createElement("i");piece.className="confetti";
     piece.style.left=(Math.random()*100)+"vw";piece.style.background=colors[i%colors.length];
@@ -94,7 +94,7 @@ function render(c){
   const stamps=document.getElementById("stamps");stamps.innerHTML="";
   for(let i=1;i<=GOAL;i++){
     const d=document.createElement("div");d.className="stamp "+(i<=c.stamps?"on":"");
-    const cup=document.createElement("img");cup.src="sello.jpg";cup.alt="Sello West Burgers";d.appendChild(cup);d.style.animationDelay=(i*.07)+"s";stamps.appendChild(d);
+    const cup=document.createElement("img");cup.src="logob.png";cup.alt="Sello West Burgers";d.appendChild(cup);d.style.animationDelay=(i*.07)+"s";stamps.appendChild(d);
   }
   const count=Math.min(Number(c.stamps)||0,GOAL);
   document.getElementById("bar").style.width=(count/GOAL*100)+"%";
@@ -113,7 +113,7 @@ function render(c){
     if(count===0){headline="¡ARRANCA TU CAMINO WEST!";detail="Sumá tu primer sello y empezá a acercarte a tu recompensa.";motivation="¡Cada visita cuenta!";}
     else if(left===1){headline="¡Estás a un solo sello!";detail="Con tu próxima visita completás la tarjeta y la próxima burger va por nuestra cuenta.";motivation="¡LA PRÓXIMA BURGER VA POR WEST!";}
     else if(left===2){headline="¡Ya estás muy cerca!";detail="Te faltan solo 2 sellos para disfrutar tu burger gratis.";motivation="¡Seguí así, vas genial! ";}
-    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio 🍔 ";}
+    else{headline="¡Vamos por esa recompensa!";detail="Cada burger te acerca un poquito más. Ya llevás "+count+" de "+GOAL+" sellos.";motivation="Te faltan "+left+" sellos para tu premio ";}
     reward.innerHTML='<div class="big-number">'+left+'</div><div class="headline">'+headline+'</div><div class="support">'+detail+'</div><div class="mini-track">'+dots+'</div><div class="motivation">'+motivation+'</div>';
   }
 }
