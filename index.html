@@ -71,7 +71,7 @@ button.secondary{background:transparent;color:var(--orange);margin-top:16px}
 <section id="loyalty" class="card hidden" style="margin-top:25px"><p class="muted">WEST BURGERS CLUB</p><h2 id="customerName"></h2><p class="muted">TU TARJETA DIGITAL</p><div id="stamps" class="stamps"></div><div class="progress"><div id="bar"></div></div><p id="status" style="text-align:center;font-weight:700"></p><div id="reward" class="notice"></div><button class="secondary" onclick="logout()">Volver al inicio</button></section>
 <div class="footer">| BURGERS | FRIES | GOOD TIMES · WEST BURGERS</div></div>
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbyWWDHC4rZtJmQr-B2On0buiHINW3z1Fp96lJfLXC11JnjdEZiPCB10LXXZ-ZDnPAju/exec",GOAL=5;
+const API_URL="https://script.google.com/macros/s/AKfycbzZaPDxVZKHYXDveY7_5kpOLD8s2oRTV_aG12jvuqP5Fk6XVgzXwUKq8rB26ENxEf91OA/exec",GOAL=5;
 function msg(t,c=""){let e=document.getElementById("msg");e.className="notice "+c;e.textContent=t}
 async function api(action,data={}){let r=await fetch(API_URL,{method:"POST",body:JSON.stringify({action,...data})});return await r.json()}
 async function register(){let n=document.getElementById("name").value.trim(),p=document.getElementById("phone").value.trim();if(!n||!p)return msg("Completá los datos.","error");msg("Cargando...");try{let r=await api("getCustomer",{name:n,phone:p});if(!r.ok)return msg(r.error,"error");render(r.customer)}catch(e){msg("No se pudo conectar. Revisá la URL del Apps Script.","error")}}
